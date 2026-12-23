@@ -142,12 +142,13 @@ def verify_csrf_double_submit(request: Request) -> None:
 
 def set_auth_cookies(response, raw_refresh: str, csrf_token: str) -> None:  # noqa: ANN001
     max_age = settings.jwt_refresh_expire_days * 86400
+    samesite_mode = "none" if settings.cookie_secure else "lax"
     response.set_cookie(
         key=REFRESH_COOKIE_NAME,
         value=raw_refresh,
         httponly=True,
         secure=settings.cookie_secure,
-        samesite="lax",
+        samesite=samesite_mode,
         max_age=max_age,
         path="/api/v1/auth",
     )
@@ -156,15 +157,26 @@ def set_auth_cookies(response, raw_refresh: str, csrf_token: str) -> None:  # no
         value=csrf_token,
         httponly=False,
         secure=settings.cookie_secure,
-        samesite="lax",
+        samesite=samesite_mode,
         max_age=max_age,
         path="/",
     )
 
 
 def clear_auth_cookies(response) -> None:  # noqa: ANN001
-    response.delete_cookie(key=REFRESH_COOKIE_NAME, path="/api/v1/auth")
-    response.delete_cookie(key=CSRF_COOKIE_NAME, path="/")
+    samesite_mode = "none" if settings.cookie_secure else "lax"
+    response.delete_cookie(
+        key=REFRESH_COOKIE_NAME,
+        path="/api/v1/auth",
+        secure=settings.cookie_secure,
+        samesite=samesite_mode,
+    )
+    response.delete_cookie(
+        key=CSRF_COOKIE_NAME,
+        path="/",
+        secure=settings.cookie_secure,
+        samesite=samesite_mode,
+    )
 
 
 def get_current_user(
