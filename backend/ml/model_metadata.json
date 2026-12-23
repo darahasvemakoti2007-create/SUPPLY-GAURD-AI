@@ -1,0 +1,451 @@
+{
+  "model_version": "v1.0.0-synthetic",
+  "selected_model": "RandomForestClassifier",
+  "selection_reason": "Selected on validation set: highest recall (0.4468) among candidates with precision >= 0.25 and ROC-AUC > baseline (0.5000).",
+  "trained_at_utc": "2026-12-22T08:31:32.329325+00:00",
+  "random_state": 42,
+  "target_column": "high_risk_next_period",
+  "feature_count": 29,
+  "numeric_features": [
+    "financial_stability_score",
+    "debt_to_equity_ratio",
+    "geopolitical_exposure_score",
+    "geographic_risk_score",
+    "on_time_delivery_rate_pct",
+    "order_fill_rate_pct",
+    "defect_rate_ppm",
+    "quality_audit_score",
+    "capacity_utilization_pct",
+    "lead_time_mean_days",
+    "lead_time_std_days",
+    "lead_time_cv",
+    "upstream_single_source_ratio",
+    "outgoing_single_source_share",
+    "dependent_downstream_count",
+    "inventory_coverage_days",
+    "prior_disruption_count_2q",
+    "years_operating",
+    "certifications_count",
+    "max_monthly_capacity_units",
+    "is_critical_tier",
+    "natural_disaster_risk_index",
+    "port_congestion_baseline",
+    "infrastructure_quality_score"
+  ],
+  "categorical_features": [
+    "tier",
+    "specialty_category",
+    "company_size_band",
+    "region_code",
+    "trade_corridor_group"
+  ],
+  "forbidden_leakage_fields": [
+    "future_disruption_occurred",
+    "future_lead_time_spike",
+    "future_otd_drop_severe",
+    "generation_latent_prob",
+    "high_risk_next_period",
+    "risk_label_tier"
+  ],
+  "splits": {
+    "train_feature_periods": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "train_rows": 840,
+    "val_feature_periods": [
+      8,
+      9
+    ],
+    "val_rows": 240,
+    "test_feature_periods": [
+      10,
+      11
+    ],
+    "test_rows": 240,
+    "inference_period": 12
+  },
+  "train_metrics": {
+    "MajorityBaseline": {
+      "n_samples": 840,
+      "positive_count": 192,
+      "negative_count": 648,
+      "positive_rate": 0.2286,
+      "threshold": 0.5,
+      "roc_auc": 0.5,
+      "pr_auc": 0.2286,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "confusion_matrix": {
+        "tn": 648,
+        "fp": 0,
+        "fn": 192,
+        "tp": 0
+      }
+    },
+    "RandomForestClassifier": {
+      "n_samples": 840,
+      "positive_count": 192,
+      "negative_count": 648,
+      "positive_rate": 0.2286,
+      "threshold": 0.5,
+      "roc_auc": 0.9818,
+      "pr_auc": 0.9326,
+      "precision": 0.7441,
+      "recall": 0.9844,
+      "f1_score": 0.8475,
+      "confusion_matrix": {
+        "tn": 583,
+        "fp": 65,
+        "fn": 3,
+        "tp": 189
+      }
+    },
+    "HistGradientBoostingClassifier": {
+      "n_samples": 840,
+      "positive_count": 192,
+      "negative_count": 648,
+      "positive_rate": 0.2286,
+      "threshold": 0.5,
+      "roc_auc": 0.9949,
+      "pr_auc": 0.9816,
+      "precision": 0.817,
+      "recall": 1.0,
+      "f1_score": 0.8993,
+      "confusion_matrix": {
+        "tn": 605,
+        "fp": 43,
+        "fn": 0,
+        "tp": 192
+      }
+    }
+  },
+  "validation_metrics": {
+    "MajorityBaseline": {
+      "n_samples": 240,
+      "positive_count": 47,
+      "negative_count": 193,
+      "positive_rate": 0.1958,
+      "threshold": 0.5,
+      "roc_auc": 0.5,
+      "pr_auc": 0.1958,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "confusion_matrix": {
+        "tn": 193,
+        "fp": 0,
+        "fn": 47,
+        "tp": 0
+      }
+    },
+    "RandomForestClassifier": {
+      "n_samples": 240,
+      "positive_count": 47,
+      "negative_count": 193,
+      "positive_rate": 0.1958,
+      "threshold": 0.5,
+      "roc_auc": 0.6339,
+      "pr_auc": 0.2827,
+      "precision": 0.3,
+      "recall": 0.4468,
+      "f1_score": 0.359,
+      "confusion_matrix": {
+        "tn": 144,
+        "fp": 49,
+        "fn": 26,
+        "tp": 21
+      }
+    },
+    "HistGradientBoostingClassifier": {
+      "n_samples": 240,
+      "positive_count": 47,
+      "negative_count": 193,
+      "positive_rate": 0.1958,
+      "threshold": 0.5,
+      "roc_auc": 0.6251,
+      "pr_auc": 0.2858,
+      "precision": 0.2535,
+      "recall": 0.383,
+      "f1_score": 0.3051,
+      "confusion_matrix": {
+        "tn": 140,
+        "fp": 53,
+        "fn": 29,
+        "tp": 18
+      }
+    }
+  },
+  "test_metrics_selected_model": {
+    "n_samples": 240,
+    "positive_count": 58,
+    "negative_count": 182,
+    "positive_rate": 0.2417,
+    "threshold": 0.5,
+    "roc_auc": 0.7455,
+    "pr_auc": 0.5797,
+    "precision": 0.4416,
+    "recall": 0.5862,
+    "f1_score": 0.5037,
+    "confusion_matrix": {
+      "tn": 139,
+      "fp": 43,
+      "fn": 24,
+      "tp": 34
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "prior_disruption_count_2q",
+      "importance_mean": 0.02355,
+      "importance_std": 0.00792
+    },
+    {
+      "feature": "on_time_delivery_rate_pct",
+      "importance_mean": 0.02187,
+      "importance_std": 0.01333
+    },
+    {
+      "feature": "order_fill_rate_pct",
+      "importance_mean": 0.01901,
+      "importance_std": 0.01191
+    },
+    {
+      "feature": "dependent_downstream_count",
+      "importance_mean": 0.00948,
+      "importance_std": 0.0043
+    },
+    {
+      "feature": "port_congestion_baseline",
+      "importance_mean": 0.0066,
+      "importance_std": 0.00645
+    },
+    {
+      "feature": "financial_stability_score",
+      "importance_mean": 0.00493,
+      "importance_std": 0.00435
+    },
+    {
+      "feature": "natural_disaster_risk_index",
+      "importance_mean": 0.00461,
+      "importance_std": 0.00257
+    },
+    {
+      "feature": "lead_time_mean_days",
+      "importance_mean": 0.00387,
+      "importance_std": 0.00342
+    },
+    {
+      "feature": "defect_rate_ppm",
+      "importance_mean": 0.00356,
+      "importance_std": 0.00305
+    },
+    {
+      "feature": "years_operating",
+      "importance_mean": 0.00171,
+      "importance_std": 0.00523
+    },
+    {
+      "feature": "inventory_coverage_days",
+      "importance_mean": 0.00143,
+      "importance_std": 0.00656
+    },
+    {
+      "feature": "debt_to_equity_ratio",
+      "importance_mean": 0.00094,
+      "importance_std": 0.00546
+    },
+    {
+      "feature": "certifications_count",
+      "importance_mean": 0.00034,
+      "importance_std": 0.00205
+    },
+    {
+      "feature": "upstream_single_source_ratio",
+      "importance_mean": 2e-05,
+      "importance_std": 0.0029
+    },
+    {
+      "feature": "lead_time_cv",
+      "importance_mean": -0.00031,
+      "importance_std": 0.00478
+    },
+    {
+      "feature": "region_code",
+      "importance_mean": -0.00054,
+      "importance_std": 0.00224
+    },
+    {
+      "feature": "capacity_utilization_pct",
+      "importance_mean": -0.00096,
+      "importance_std": 0.00576
+    },
+    {
+      "feature": "is_critical_tier",
+      "importance_mean": -0.0011,
+      "importance_std": 0.00132
+    },
+    {
+      "feature": "geographic_risk_score",
+      "importance_mean": -0.00112,
+      "importance_std": 0.00338
+    },
+    {
+      "feature": "quality_audit_score",
+      "importance_mean": -0.00143,
+      "importance_std": 0.0034
+    },
+    {
+      "feature": "lead_time_std_days",
+      "importance_mean": -0.00153,
+      "importance_std": 0.00544
+    },
+    {
+      "feature": "company_size_band",
+      "importance_mean": -0.00171,
+      "importance_std": 0.00202
+    },
+    {
+      "feature": "infrastructure_quality_score",
+      "importance_mean": -0.00203,
+      "importance_std": 0.00309
+    },
+    {
+      "feature": "tier",
+      "importance_mean": -0.00295,
+      "importance_std": 0.00151
+    },
+    {
+      "feature": "trade_corridor_group",
+      "importance_mean": -0.00324,
+      "importance_std": 0.00181
+    },
+    {
+      "feature": "geopolitical_exposure_score",
+      "importance_mean": -0.00635,
+      "importance_std": 0.00517
+    },
+    {
+      "feature": "max_monthly_capacity_units",
+      "importance_mean": -0.00707,
+      "importance_std": 0.00314
+    },
+    {
+      "feature": "outgoing_single_source_share",
+      "importance_mean": -0.00768,
+      "importance_std": 0.00904
+    },
+    {
+      "feature": "specialty_category",
+      "importance_mean": -0.00848,
+      "importance_std": 0.00408
+    }
+  ],
+  "train_numeric_stats": {
+    "financial_stability_score": {
+      "mean": 69.4721,
+      "std": 13.928
+    },
+    "debt_to_equity_ratio": {
+      "mean": 0.9489,
+      "std": 0.5113
+    },
+    "geopolitical_exposure_score": {
+      "mean": 39.4793,
+      "std": 15.7756
+    },
+    "geographic_risk_score": {
+      "mean": 46.943,
+      "std": 16.9953
+    },
+    "on_time_delivery_rate_pct": {
+      "mean": 89.6427,
+      "std": 7.2825
+    },
+    "order_fill_rate_pct": {
+      "mean": 91.9238,
+      "std": 7.1388
+    },
+    "defect_rate_ppm": {
+      "mean": 682.6883,
+      "std": 524.0211
+    },
+    "quality_audit_score": {
+      "mean": 81.8427,
+      "std": 10.0388
+    },
+    "capacity_utilization_pct": {
+      "mean": 75.1385,
+      "std": 9.8077
+    },
+    "lead_time_mean_days": {
+      "mean": 39.366,
+      "std": 13.8298
+    },
+    "lead_time_std_days": {
+      "mean": 6.3199,
+      "std": 4.1408
+    },
+    "lead_time_cv": {
+      "mean": 0.1588,
+      "std": 0.0777
+    },
+    "upstream_single_source_ratio": {
+      "mean": 0.2699,
+      "std": 0.3761
+    },
+    "outgoing_single_source_share": {
+      "mean": 0.4166,
+      "std": 0.3917
+    },
+    "dependent_downstream_count": {
+      "mean": 2.6917,
+      "std": 1.8877
+    },
+    "inventory_coverage_days": {
+      "mean": 25.7108,
+      "std": 12.8581
+    },
+    "prior_disruption_count_2q": {
+      "mean": 0.1929,
+      "std": 0.4429
+    },
+    "years_operating": {
+      "mean": 21.1333,
+      "std": 12.1291
+    },
+    "certifications_count": {
+      "mean": 2.9417,
+      "std": 1.4849
+    },
+    "max_monthly_capacity_units": {
+      "mean": 27353.8917,
+      "std": 25569.3332
+    },
+    "is_critical_tier": {
+      "mean": 0.2333,
+      "std": 0.423
+    },
+    "natural_disaster_risk_index": {
+      "mean": 47.0687,
+      "std": 16.2369
+    },
+    "port_congestion_baseline": {
+      "mean": 53.2707,
+      "std": 12.3858
+    },
+    "infrastructure_quality_score": {
+      "mean": 81.701,
+      "std": 9.8262
+    }
+  },
+  "data_origin": "synthetic",
+  "is_synthetic": true,
+  "provenance_warning": "SYNTHETIC DEMO DATA ONLY: Model trained and evaluated on 100% synthetic records. Predictions and metrics do not represent real-world companies or accuracy."
+}

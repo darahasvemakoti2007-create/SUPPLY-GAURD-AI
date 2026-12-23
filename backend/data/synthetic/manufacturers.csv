@@ -1,0 +1,13 @@
+manufacturer_id,manufacturer_name,location_id,facility_type,max_monthly_output_units,baseline_utilization_pct,safety_stock_days,data_origin,is_synthetic
+MFG-001,SynthBuild Plant 01 (EUROPE) [SYN],LOC-017,FINAL_ASSEMBLY,6601,64.74,31.7,synthetic,True
+MFG-002,SynthBuild Plant 02 (SE_ASIA) [SYN],LOC-010,INTEGRATION_HUB,5855,69.31,37.3,synthetic,True
+MFG-003,SynthBuild Plant 03 (EUROPE) [SYN],LOC-018,REGIONAL_PLANT,3663,71.67,28.6,synthetic,True
+MFG-004,SynthBuild Plant 04 (EUROPE) [SYN],LOC-019,FINAL_ASSEMBLY,3517,88.59,19.9,synthetic,True
+MFG-005,SynthBuild Plant 05 (EUROPE) [SYN],LOC-016,INTEGRATION_HUB,7621,65.74,32.7,synthetic,True
+MFG-006,SynthBuild Plant 06 (NORTH_AMERICA) [SYN],LOC-021,REGIONAL_PLANT,2588,70.98,22.1,synthetic,True
+MFG-007,SynthBuild Plant 07 (LATAM) [SYN],LOC-024,FINAL_ASSEMBLY,6581,85.58,31.4,synthetic,True
+MFG-008,SynthBuild Plant 08 (EAST_ASIA) [SYN],LOC-001,INTEGRATION_HUB,2731,80.73,23.5,synthetic,True
+MFG-009,SynthBuild Plant 09 (EUROPE) [SYN],LOC-020,REGIONAL_PLANT,7128,62.53,19.9,synthetic,True
+MFG-010,SynthBuild Plant 10 (LATAM) [SYN],LOC-025,FINAL_ASSEMBLY,4709,71.91,34.5,synthetic,True
+MFG-011,SynthBuild Plant 11 (EAST_ASIA) [SYN],LOC-006,INTEGRATION_HUB,4345,68.57,14.4,synthetic,True
+MFG-012,SynthBuild Plant 12 (EAST_ASIA) [SYN],LOC-002,REGIONAL_PLANT,2464,70.58,35.2,synthetic,True

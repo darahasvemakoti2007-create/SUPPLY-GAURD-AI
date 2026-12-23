@@ -1,0 +1,62 @@
+# Python virtual environments
+.venv/
+.venv-linux/
+venv/
+env/
+ENV/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Node / frontend dependencies and builds
+node_modules/
+.pnpm-store/
+frontend/dist/
+dist/
+build/
+.vite/
+
+# Python caches and bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Testing and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+junit.xml
+
+# IDE / OS temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and runtime temp files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+logs/
+.runtime/
+tmp/
+*.tmp
+
+# Local SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+backend/data/db/

@@ -1,0 +1,11 @@
+product_id,product_name,product_line,unit_price_usd,monthly_demand_units,revenue_criticality_weight,data_origin,is_synthetic
+PRD-001,Atlas-R6 Industrial Robotic Arm [SYN],ROBOTICS,42532.68,261,0.959,synthetic,True
+PRD-002,FlexBot-C2 Collaborative Manipulator [SYN],ROBOTICS,21857.84,553,0.85,synthetic,True
+PRD-003,GridPulse-500 Solar Inverter [SYN],ENERGY_GRID,14772.33,832,0.862,synthetic,True
+PRD-004,VaultCore-M1 Microgrid Storage Rack [SYN],ENERGY_GRID,65829.75,149,0.97,synthetic,True
+PRD-005,ClearScan-DX Imaging Console [SYN],DIAGNOSTICS,92583.64,98,0.943,synthetic,True
+PRD-006,BioMetric-P4 Portable Diagnostic Unit [SYN],DIAGNOSTICS,17163.88,445,0.878,synthetic,True
+PRD-007,Vektor-L8 Autonomous Sensor Pod [SYN],AUTONOMOUS_SENSING,9301.75,1227,0.883,synthetic,True
+PRD-008,Horizon-S3 Perimeter LiDAR Kit [SYN],AUTONOMOUS_SENSING,12556.86,661,0.807,synthetic,True
+PRD-009,Nexus-PLC9 Safety Controller Rack [SYN],INDUSTRIAL_CONTROL,7610.43,1426,0.766,synthetic,True
+PRD-010,TorqueMax-D7 Servo Drive Cabinet [SYN],INDUSTRIAL_CONTROL,11399.7,768,0.735,synthetic,True

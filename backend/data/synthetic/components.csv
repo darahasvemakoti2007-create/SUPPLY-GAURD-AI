@@ -1,0 +1,61 @@
+component_id,component_name,component_tier,category,unit_cost_usd,criticality_level,substitutability_score,standard_lead_time_days,requires_specialized_tooling,data_origin,is_synthetic
+CMP-001,Silicon Substrate Wafer Grade-A [SYN],3,SEMICONDUCTOR,64.04,CRITICAL,0.41,17,True,synthetic,True
+CMP-002,Silicon Carbide Boule Raw [SYN],3,SEMICONDUCTOR,6.44,MEDIUM,0.508,45,False,synthetic,True
+CMP-003,High-Purity Copper Foil [SYN],3,RAW_MATERIAL,12.24,MEDIUM,0.577,13,False,synthetic,True
+CMP-004,Rare-Earth Magnet Alloy [SYN],3,RAW_MATERIAL,103.72,MEDIUM,0.878,14,False,synthetic,True
+CMP-005,Lithium Carbonate Battery Grade [SYN],3,ENERGY_MODULE,60.31,MEDIUM,0.603,44,False,synthetic,True
+CMP-006,Nickel Cobalt Manganese Precursor [SYN],3,ENERGY_MODULE,70.24,LOW,0.892,40,False,synthetic,True
+CMP-007,Aerospace Aluminum Billet [SYN],3,RAW_MATERIAL,51.22,MEDIUM,0.688,16,False,synthetic,True
+CMP-008,Stainless Steel Precision Rod [SYN],3,MECHANICAL,53.14,LOW,0.67,39,False,synthetic,True
+CMP-009,Ceramic Dielectric Powder [SYN],3,ELECTRONICS,78.96,CRITICAL,0.172,13,False,synthetic,True
+CMP-010,Optical Quartz Glass Blank [SYN],3,ELECTRONICS,103.95,MEDIUM,0.629,25,False,synthetic,True
+CMP-011,Graphite Anode Material [SYN],3,ENERGY_MODULE,20.26,MEDIUM,0.716,21,False,synthetic,True
+CMP-012,Polymer Encapsulation Resin [SYN],3,RAW_MATERIAL,111.1,MEDIUM,0.59,38,False,synthetic,True
+CMP-013,Lead-Free Solder Alloy [SYN],3,RAW_MATERIAL,79.65,HIGH,0.66,44,True,synthetic,True
+CMP-014,Gold Bonding Wire Micron [SYN],3,SEMICONDUCTOR,102.45,CRITICAL,0.538,20,False,synthetic,True
+CMP-015,Tungsten Contact Tip [SYN],3,MECHANICAL,104.3,MEDIUM,0.692,13,False,synthetic,True
+CMP-016,Fiberglass FR4 Laminate Sheet [SYN],3,ELECTRONICS,49.29,LOW,0.481,39,False,synthetic,True
+CMP-017,Neodymium Oxide Powder [SYN],3,RAW_MATERIAL,88.74,MEDIUM,0.787,45,False,synthetic,True
+CMP-018,Precision Bearing Steel Ring [SYN],3,MECHANICAL,29.25,HIGH,0.504,13,True,synthetic,True
+CMP-019,Fluoropolymer Gasket Stock [SYN],3,RAW_MATERIAL,10.63,HIGH,0.528,40,False,synthetic,True
+CMP-020,Photoresist Chemical Batch [SYN],3,SEMICONDUCTOR,22.26,MEDIUM,0.855,42,False,synthetic,True
+CMP-021,Titanium Fastener Blank [SYN],3,MECHANICAL,73.02,LOW,0.562,25,False,synthetic,True
+CMP-022,Electrolyte Solvent Base [SYN],3,ENERGY_MODULE,70.08,MEDIUM,0.894,12,False,synthetic,True
+CMP-023,Thermal Interface Compound [SYN],3,ELECTRONICS,64.64,HIGH,0.476,26,False,synthetic,True
+CMP-024,Carbon Fiber Tow Spool [SYN],3,RAW_MATERIAL,31.69,MEDIUM,0.795,35,False,synthetic,True
+CMP-025,Multilayer Rigid PCB 12-Layer [SYN],2,ELECTRONICS,233.04,MEDIUM,0.764,66,False,synthetic,True
+CMP-026,Flexible Sensor Ribbon PCB [SYN],2,ELECTRONICS,281.16,CRITICAL,0.154,24,True,synthetic,True
+CMP-027,Power MOSFET Die Array [SYN],2,SEMICONDUCTOR,145.67,LOW,0.574,40,False,synthetic,True
+CMP-028,Edge Control Microcontroller [SYN],2,SEMICONDUCTOR,96.77,CRITICAL,0.502,52,True,synthetic,True
+CMP-029,Isolated Gate Driver IC [SYN],2,SEMICONDUCTOR,322.56,HIGH,0.557,18,False,synthetic,True
+CMP-030,Hall-Effect Current Sensor [SYN],2,ELECTRONICS,72.13,HIGH,0.533,26,False,synthetic,True
+CMP-031,Optical Encoder Disc Assembly [SYN],2,ELECTRONICS,362.8,MEDIUM,0.871,27,False,synthetic,True
+CMP-032,Brushless Stator Coil Pack [SYN],2,MECHANICAL,351.51,MEDIUM,0.746,31,False,synthetic,True
+CMP-033,Harmonic Gear Reducer Core [SYN],2,MECHANICAL,139.26,HIGH,0.658,21,True,synthetic,True
+CMP-034,Precision Linear Actuator Shaft [SYN],2,MECHANICAL,150.89,LOW,0.666,18,False,synthetic,True
+CMP-035,Prismatic Li-Ion Cell Pack [SYN],2,ENERGY_MODULE,470.81,MEDIUM,0.538,28,False,synthetic,True
+CMP-036,Battery Thermal Cold Plate [SYN],2,ENERGY_MODULE,29.4,HIGH,0.532,22,True,synthetic,True
+CMP-037,High-Voltage Relay Contactor [SYN],2,ENERGY_MODULE,41.39,CRITICAL,0.426,41,True,synthetic,True
+CMP-038,DC-Link Film Capacitor Bank [SYN],2,ELECTRONICS,165.26,HIGH,0.362,68,True,synthetic,True
+CMP-039,MEMS IMU Sensor Module [SYN],2,SEMICONDUCTOR,335.34,CRITICAL,0.166,60,True,synthetic,True
+CMP-040,Industrial Ethernet PHY Board [SYN],2,ELECTRONICS,427.28,MEDIUM,0.823,44,False,synthetic,True
+CMP-041,CNC Machined Housing Frame [SYN],2,MECHANICAL,132.72,CRITICAL,0.45,28,False,synthetic,True
+CMP-042,Sealed Waterproof Connector Set [SYN],2,MECHANICAL,36.28,CRITICAL,0.474,65,False,synthetic,True
+CMP-043,Active Cooling Fan Unit [SYN],2,MECHANICAL,329.81,CRITICAL,0.463,65,True,synthetic,True
+CMP-044,Signal Conditioning Amplifier [SYN],2,ELECTRONICS,74.18,CRITICAL,0.257,20,False,synthetic,True
+CMP-045,High-Speed ADC Converter IC [SYN],2,SEMICONDUCTOR,234.44,CRITICAL,0.239,37,False,synthetic,True
+CMP-046,Power Busbar Sub-Assembly [SYN],2,ENERGY_MODULE,325.32,CRITICAL,0.499,43,True,synthetic,True
+CMP-047,Servo Drive Control Module [SYN],1,ASSEMBLY,3103.32,MEDIUM,0.86,60,False,synthetic,True
+CMP-048,Grid-Tie Inverter Power Stage [SYN],1,ENERGY_MODULE,2264.19,MEDIUM,0.704,93,False,synthetic,True
+CMP-049,Robotic Joint Actuator Unit [SYN],1,MECHANICAL,2840.95,MEDIUM,0.492,58,False,synthetic,True
+CMP-050,LiDAR Perception Sensor Pod [SYN],1,ELECTRONICS,1055.16,MEDIUM,0.904,38,False,synthetic,True
+CMP-051,Medical Imaging Detector Array [SYN],1,ELECTRONICS,1554.27,HIGH,0.445,90,False,synthetic,True
+CMP-052,Industrial Safety PLC Rack [SYN],1,ASSEMBLY,835.03,MEDIUM,0.876,30,False,synthetic,True
+CMP-053,High-Density Battery Pack Module [SYN],1,ENERGY_MODULE,1852.28,HIGH,0.301,50,False,synthetic,True
+CMP-054,Autonomous Navigation Compute Box [SYN],1,SEMICONDUCTOR,2219.57,MEDIUM,0.511,67,False,synthetic,True
+CMP-055,Precision Motion Controller Unit [SYN],1,ASSEMBLY,2908.14,HIGH,0.579,89,True,synthetic,True
+CMP-056,Smart Transformer Monitoring Unit [SYN],1,ELECTRONICS,1455.01,MEDIUM,0.66,62,False,synthetic,True
+CMP-057,Multi-Axis Force Torque Assembly [SYN],1,MECHANICAL,1387.1,HIGH,0.381,47,True,synthetic,True
+CMP-058,Diagnostic Display Console Module [SYN],1,ASSEMBLY,281.19,HIGH,0.426,61,True,synthetic,True
+CMP-059,Integrated Power Distribution Box [SYN],1,ENERGY_MODULE,2051.45,MEDIUM,0.826,66,False,synthetic,True
+CMP-060,Redundant Comms Gateway Module [SYN],1,ELECTRONICS,1661.7,HIGH,0.486,46,True,synthetic,True

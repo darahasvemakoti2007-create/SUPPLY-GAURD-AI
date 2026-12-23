@@ -1,0 +1,26 @@
+location_id,hub_name,region_code,country_code,latitude,longitude,geopolitical_risk_index,natural_disaster_risk_index,port_congestion_baseline,infrastructure_quality_score,trade_corridor_group,data_origin,is_synthetic
+LOC-001,East Asia Port Hub A [SYN],EAST_ASIA,SEA1,31.2418,121.3575,56.65,60.34,69.42,86.71,PACIFIC,synthetic,True
+LOC-002,East Asia Electronics Belt B [SYN],EAST_ASIA,SEA2,25.1177,121.3761,68.53,73.18,54.31,88.02,PACIFIC,synthetic,True
+LOC-003,East Asia Industrial Corridor C [SYN],EAST_ASIA,SEA3,34.958,128.9097,44.9,52.27,52.32,90.36,PACIFIC,synthetic,True
+LOC-004,East Asia Precision Hub D [SYN],EAST_ASIA,SEA4,35.7928,139.5519,30.83,73.19,47.04,92.62,PACIFIC,synthetic,True
+LOC-005,East Asia Inland Assembly E [SYN],EAST_ASIA,SEA1,29.7372,106.451,53.56,45.58,54.08,78.41,PACIFIC,synthetic,True
+LOC-006,East Asia Coastal Terminal F [SYN],EAST_ASIA,SEA1,22.5921,114.1689,59.22,66.84,70.27,87.21,MALACCA,synthetic,True
+LOC-007,SE Asia Strait Hub A [SYN],SE_ASIA,SNGX,1.4488,103.8356,24.17,34.46,63.23,93.18,MALACCA,synthetic,True
+LOC-008,SE Asia Manufacturing Hub B [SYN],SE_ASIA,VNMX,10.7184,106.5368,38.48,57.4,61.61,68.11,MALACCA,synthetic,True
+LOC-009,SE Asia Peninsula Hub C [SYN],SE_ASIA,MYSX,5.4407,100.2594,32.22,45.26,50.6,77.75,MALACCA,synthetic,True
+LOC-010,SE Asia Gateway Port D [SYN],SE_ASIA,THAX,13.7444,100.5327,43.03,59.37,56.98,71.52,MALACCA,synthetic,True
+LOC-011,South Asia Coastal Hub A [SYN],SOUTH_ASIA,INDX,13.2469,80.342,42.34,62.11,69.06,66.1,SUEZ,synthetic,True
+LOC-012,South Asia Industrial Hub B [SYN],SOUTH_ASIA,INDX,19.0187,72.7596,41.89,53.61,67.27,69.77,SUEZ,synthetic,True
+LOC-013,South Asia Tech Park C [SYN],SOUTH_ASIA,INDX,13.0129,77.5444,39.93,31.37,48.49,70.84,SUEZ,synthetic,True
+LOC-014,MENA Logistics Hub A [SYN],MENA,AEXX,25.1295,55.224,48.37,24.58,51.51,86.59,SUEZ,synthetic,True
+LOC-015,MENA Canal Corridor B [SYN],MENA,EGXX,29.9698,32.4158,65.99,29.06,69.55,61.19,SUEZ,synthetic,True
+LOC-016,Europe North Sea Port A [SYN],EUROPE,NLXX,51.7829,4.5382,19.75,27.53,46.38,92.53,INTRA_EU,synthetic,True
+LOC-017,Europe Central Industrial B [SYN],EUROPE,DEXX,48.9488,9.2087,21.83,24.16,31.07,92.88,INTRA_EU,synthetic,True
+LOC-018,Europe Alpine Precision C [SYN],EUROPE,CHXX,47.4545,8.5111,10.6,24.85,21.67,95.74,INTRA_EU,synthetic,True
+LOC-019,Europe Eastern Assembly D [SYN],EUROPE,PLXX,51.0861,17.1361,31.26,19.58,36.0,79.71,INTRA_EU,synthetic,True
+LOC-020,Europe Atlantic Hub E [SYN],EUROPE,FRXX,47.3238,-1.4888,20.79,26.83,41.65,86.61,TRANSATLANTIC,synthetic,True
+LOC-021,North America West Port A [SYN],NORTH_AMERICA,USXX,33.7788,-118.1882,25.67,57.18,65.0,85.3,PACIFIC,synthetic,True
+LOC-022,North America Midwest Hub B [SYN],NORTH_AMERICA,USXX,41.7558,-87.4713,23.27,32.99,40.85,85.23,TRANSATLANTIC,synthetic,True
+LOC-023,North America East Port C [SYN],NORTH_AMERICA,USXX,40.8134,-73.8659,20.51,34.92,55.42,90.04,TRANSATLANTIC,synthetic,True
+LOC-024,LATAM Nearshore Hub A [SYN],LATAM,MXXX,25.7798,-100.4115,43.85,41.3,47.59,71.49,AMERICAS,synthetic,True
+LOC-025,LATAM Atlantic Hub B [SYN],LATAM,BRXX,-23.5231,-46.6865,47.24,39.38,61.21,65.25,AMERICAS,synthetic,True
