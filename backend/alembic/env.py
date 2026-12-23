@@ -16,10 +16,11 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Allow explicit -x db_url=... override for isolated tests, otherwise use app settings
+# Allow explicit -x db_url=... override for isolated tests, otherwise use app settings.
+# Escape '%' as '%%' because ConfigParser treats '%' as interpolation syntax.
 x_args = context.get_x_argument(as_dictionary=True)
 target_url = x_args.get("db_url") or settings.database_url
-config.set_main_option("sqlalchemy.url", target_url)
+config.set_main_option("sqlalchemy.url", target_url.replace("%", "%%"))
 _ensure_sqlite_parent_dir(target_url)
 
 target_metadata = Base.metadata

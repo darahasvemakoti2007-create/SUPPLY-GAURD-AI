@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from dotenv import load_dotenv
 
@@ -37,7 +38,11 @@ CSRF_COOKIE_NAME = "sg_csrf"
 def _parse_cors_origins(raw: str | None) -> list[str]:
     if not raw or not raw.strip():
         return list(DEFAULT_CORS_ORIGINS)
-    origins = [item.strip().rstrip("/") for item in raw.split(",") if item.strip()]
+    origins = [
+        item.strip().rstrip("/")
+        for item in raw.split(",")
+        if item.strip() and item.strip() != "*"
+    ]
     return origins or list(DEFAULT_CORS_ORIGINS)
 
 
@@ -59,13 +64,50 @@ def _parse_positive_float(raw: str | None, default: float) -> float:
         return default
 
 
-def _resolve_database_url(raw: str | None) -> str:
-    value = (raw or "").strip() or DEFAULT_DATABASE_URL
-    if value.startswith("sqlite:///") and not value.startswith("sqlite:////") and value != "sqlite:///:memory:":
-        rel = value[len("sqlite:///"):]
-        abs_path = (BACKEND_DIR / rel).resolve()
-        return f"sqlite:///{abs_path.as_posix()}"
-    return value
+def _resolve_database_url(raw: str | None, app_env: str = "development") -> str:
+    """Normalize DATABASE_URL for SQLite (local default) and Neon/PostgreSQL (psycopg 3).
+
+    Never logs or echoes the raw connection string (which may contain credentials).
+    Raises ValueError in production when DATABASE_URL is missing or uses an invalid scheme.
+    """
+    value = (raw or "").strip()
+    if not value:
+        if app_env == "production":
+            raise ValueError(
+                "DATABASE_URL is required when APP_ENV=production. "
+                "Configure a PostgreSQL URL (postgresql+psycopg://USER:PASSWORD@HOST/DATABASE?sslmode=require)."
+            )
+        value = DEFAULT_DATABASE_URL
+
+    if value.startswith("sqlite"):
+        if value.startswith("sqlite:///") and not value.startswith("sqlite:////") and value != "sqlite:///:memory:":
+            rel = value[len("sqlite:///"):]
+            abs_path = (BACKEND_DIR / rel).resolve()
+            return f"sqlite:///{abs_path.as_posix()}"
+        return value
+
+    # Normalize standard PostgreSQL schemes to SQLAlchemy psycopg 3 driver
+    if value.startswith("postgres://"):
+        value = "postgresql+psycopg://" + value[len("postgres://"):]
+    elif value.startswith("postgresql://"):
+        value = "postgresql+psycopg://" + value[len("postgresql://"):]
+
+    if value.startswith("postgresql+psycopg://"):
+        parts = urlsplit(value)
+        if not parts.hostname or not parts.path or parts.path == "/":
+            raise ValueError(
+                "Invalid PostgreSQL DATABASE_URL: hostname and database name are required."
+            )
+        query_items = dict(parse_qsl(parts.query, keep_blank_values=True))
+        # Ensure SSL is required for Neon serverless endpoints when sslmode is not specified
+        if parts.hostname.lower().endswith(".neon.tech") and "sslmode" not in query_items:
+            query_items["sslmode"] = "require"
+        normalized_query = urlencode(query_items)
+        return urlunsplit((parts.scheme, parts.netloc, parts.path, normalized_query, parts.fragment))
+
+    raise ValueError(
+        "Unsupported DATABASE_URL scheme. Expected 'sqlite:///' (local) or 'postgresql+psycopg://' (PostgreSQL)."
+    )
 
 
 def _parse_bool(raw: str | None, default: bool = False) -> bool:
@@ -109,7 +151,7 @@ class Settings:
         cors_origins = tuple(_parse_cors_origins(os.getenv("CORS_ORIGINS")))
         data_dir = _resolve_backend_path(os.getenv("DATA_DIR"), "data/synthetic")
         model_dir = _resolve_backend_path(os.getenv("MODEL_DIR"), "ml")
-        database_url = _resolve_database_url(os.getenv("DATABASE_URL"))
+        database_url = _resolve_database_url(os.getenv("DATABASE_URL"), app_env=app_env)
         raw_key = (os.getenv("GEMINI_API_KEY") or "").strip()
         gemini_api_key = raw_key if raw_key else None
         gemini_model = (os.getenv("GEMINI_MODEL") or "").strip() or DEFAULT_GEMINI_MODEL

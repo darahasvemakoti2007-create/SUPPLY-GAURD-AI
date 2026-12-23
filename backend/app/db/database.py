@@ -24,16 +24,30 @@ def _ensure_sqlite_parent_dir(database_url: str) -> None:
 
 
 def create_db_engine(database_url: str | None = None) -> Engine:
-    """Create a SQLAlchemy Engine with SQLite foreign-key enforcement enabled."""
+    """Create a SQLAlchemy Engine supporting SQLite (local) and PostgreSQL/Neon (production).
+
+    SQLite-specific options (check_same_thread, PRAGMA foreign_keys) are applied strictly
+    to SQLite URLs. PostgreSQL uses connection health checks and recycling suited for
+    serverless hosts like Neon.
+    """
     url = database_url or settings.database_url
-    _ensure_sqlite_parent_dir(url)
+    is_sqlite = url.startswith("sqlite")
+    is_postgres = url.startswith("postgresql")
+
     connect_args: dict[str, Any] = {}
-    if url.startswith("sqlite"):
+    engine_kwargs: dict[str, Any] = {"future": True}
+
+    if is_sqlite:
+        _ensure_sqlite_parent_dir(url)
         connect_args["check_same_thread"] = False
+    elif is_postgres:
+        # Handle serverless PostgreSQL idle disconnects cleanly (e.g., Neon)
+        engine_kwargs["pool_pre_ping"] = True
+        engine_kwargs["pool_recycle"] = 300
 
-    engine = create_engine(url, connect_args=connect_args, future=True)
+    engine = create_engine(url, connect_args=connect_args, **engine_kwargs)
 
-    if url.startswith("sqlite"):
+    if is_sqlite:
         @event.listens_for(engine, "connect")
         def _set_sqlite_pragma(dbapi_connection, _connection_record) -> None:  # noqa: ANN001
             cursor = dbapi_connection.cursor()
